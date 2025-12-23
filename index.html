@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Galería Futurista</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<div class="container">
+    <header class="header">
+        <h1>Galería</h1>
+        <p class="subtitle">Gestión avanzada de imágenes</p>
+    </header>
+
+    <div class="upload-area" id="uploadArea">
+        <input type="file" id="fileInput" accept="image/*" multiple hidden>
+
+        <div class="upload-content">
+            <svg class="icon-xl" viewBox="0 0 24 24">
+                <path d="M12 16V4M12 4l-4 4M12 4l4 4M4 20h16" />
+            </svg>
+
+            <p>Arrastra imágenes aquí</p>
+            <button class="btn-primary" id="browseBtn">Explorar archivos</button>
+            <span class="hint">JPG · PNG · GIF · WEBP</span>
+        </div>
+    </div>
+
+    <div class="stats" id="stats" style="display:none">
+        <span>
+            <svg viewBox="0 0 24 24"><path d="M4 4h16v16H4z"/></svg>
+            <strong id="totalImages">0</strong> imágenes
+        </span>
+
+        <span>
+            <svg viewBox="0 0 24 24"><path d="M12 2v20M2 12h20"/></svg>
+            <strong id="totalSize">0 KB</strong>
+        </span>
+
+        <button class="btn-danger" id="clearAllBtn">
+            <svg viewBox="0 0 24 24">
+                <path d="M3 6h18M8 6v14M16 6v14M6 6l1-3h10l1 3"/>
+            </svg>
+            Limpiar
+        </button>
+    </div>
+
+    <div class="gallery" id="gallery"></div>
+</div>
+
+<!-- MODAL -->
+<div class="modal" id="modal">
+    <div class="modal-overlay"></div>
+
+    <div class="modal-content">
+        <button class="modal-close" id="modalClose">
+            <svg viewBox="0 0 24 24">
+                <path d="M6 6l12 12M18 6l-12 12"/>
+            </svg>
+        </button>
+
+        <img id="modalImage">
+        <div class="modal-info" id="modalInfo"></div>
+    </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
